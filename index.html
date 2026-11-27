@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Домашние вкусняшки — Кстинино · фермерские продукты с доставкой</title>
+  <meta name="description" content="Домашние вкусняшки в Кстинино: свежее мясо, птица, рыба, домашние полуфабрикаты и фермерские продукты. Заказ через ВКонтакте, доставка вовремя.">
+  <style>
+    :root {
+      --bg: #FFE4B5;
+      --card: #ffffff;
+      --text: #2b2118;
+      --muted: #7a6a5c;
+      --accent: #b3271e;
+      --accent-dark: #8f1f18;
+      --green: #3f6b4a;
+      --border: #eadfd3;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(43, 33, 24, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* ---------- Шапка ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(251, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.2px;
+    }
+
+    /* Вращающийся логотип */
+    .logo-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(179, 39, 30, 0.25);
+      background: #fff;
+      display: grid;
+      place-items: center;
+      animation: spin-slow 12s linear infinite;
+    }
+
+    .logo-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* Уважение к настройке «уменьшить движение» */
+    @media (prefers-reduced-motion: reduce) {
+      .logo-mark { animation: none; }
+    }
+
+    .logo small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 0;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(179, 39, 30, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: 64px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #f3e6d8;
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 18px;
+    }
+
+    h1 span { color: var(--accent); }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-top: 24px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+
+    .stat span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      position: relative;
+    }
+
+    .hero-card::before {
+      content: "🍖";
+      position: absolute;
+      top: -22px;
+      right: 24px;
+      font-size: 2.6rem;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.15));
+    }
+
+    .hero-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+
+    .hero-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .hero-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .hero-list li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* ---------- Секции ---------- */
+    section { padding: 56px 0; }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 40px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      letter-spacing: -0.3px;
+      margin-bottom: 12px;
+    }
+
+    .section-head p { color: var(--muted); }
+
+    /* ---------- Карточки товаров ---------- */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .product {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .product-img {
+      aspect-ratio: 4 / 3;
+      background: #f3e6d8;
+      overflow: hidden;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .product:hover .product-img img { transform: scale(1.05); }
+
+    .product-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .product-body h3 {
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+
+    .product-body p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      flex: 1;
+    }
+
+    .product-price {
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 1rem;
+      margin-top: 4px;
+    }
+
+    .product-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-top: 6px;
+    }
+
+    .product-link:hover { color: var(--accent-dark); }
+
+    /* ---------- Преимущества ---------- */
+    .features {
+      background: #f4ece3;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .feature-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .feature h3 { font-size: 1rem; margin-bottom: 6px; }
+    .feature p { color: var(--muted); font-size: 0.9rem; }
+
+    /* ---------- Отзывы ---------- */
+    .review {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .review p {
+      color: var(--text);
+      font-size: 0.95rem;
+      font-style: italic;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #f3e6d8;
+      color: var(--accent-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    /* ---------- Как заказать ---------- */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      counter-reset: step;
+    }
+
+    .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      position: relative;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      top: -16px;
+      left: 24px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      box-shadow: 0 6px 14px rgba(179, 39, 30, 0.3);
+    }
+
+    .step h3 { margin: 12px 0 8px; font-size: 1rem; }
+    .step p { color: var(--muted); font-size: 0.9rem; }
+
+    /* ---------- CTA ---------- */
+    .cta {
+      background: linear-gradient(135deg, var(--accent), #d9584e);
+      color: #fff;
+      border-radius: 24px;
+      padding: 48px 32px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(179, 39, 30, 0.25);
+    }
+
+    .cta h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      opacity: 0.92;
+      max-width: 560px;
+      margin: 0 auto 26px;
+    }
+
+    .cta .btn {
+      background: #fff;
+      color: var(--accent-dark);
+    }
+
+    .cta .btn:hover { transform: translateY(-2px); }
+
+    /* ---------- Футер ---------- */
+    footer {
+      padding: 40px 0 30px;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 28px;
+    }
+
+    .footer-grid h4 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .footer-grid ul { list-style: none; display: grid; gap: 8px; }
+    .footer-grid li { font-size: 0.92rem; color: var(--muted); }
+    .footer-grid a:hover { color: var(--accent); }
+
+    .copyright {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ---------- Адаптив ---------- */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .products { grid-template-columns: 1fr 1fr; }
+      .grid-3, .steps { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .products, .grid-3, .steps, .footer-grid { grid-template-columns: 1fr; }
+      .hero { padding: 40px 0 32px; }
+      section { padding: 40px 0; }
+      .hero-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= ШАПКА ================= -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <!-- ВРАЩАЮЩИЙСЯ ЛОГОТИП -->
+        <span class="logo-mark">
+          <img src="https://sun9-77.vkuserphoto.ru/s/v1/ig2/RSCBsgx3_13r404AY7MmOLJ-j1ijzcdv6_-8Z5-GLAvmVVatimvMwAkTpEY-Lgqjv5coUtGYyeu41nCLVOeKjM_8j-99yQ.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x241,360x361,480x481,540x541,640x642,720x722,1080x1083,1280x1284,1440x1444&from=bu&cs=1440x0" alt="Логотип Домашние вкусняшки">
+        </span>
+        <span>
+          Домашние вкусняшки
+          <small>Кстинино · фермерские продукты</small>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#about">О нас</a>
+        <a href="#catalog">Продукты</a>
+        <a href="#why">Почему мы</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#order">Как заказать</a>
+      </nav>
+      <!-- ЗАМЕНИТЕ href на актуальную ссылку сообщества -->
+      <a class="btn btn-primary" href="https://vk.ru/myasko_kstinino" target="_blank" rel="noopener">Заказать</a>
+    </div>
+  </header>
+
+  <!-- ================= ГЛАВНЫЙ ЭКРАН ================= -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Свежее · Охлаждённое · С доставкой</span>
+        <h1>Домашние вкусняшки — <span>как с рынка</span>, только с доставкой</h1>
+        <p>
+          Охлаждённое мясо, домашние полуфабрикаты, рыба и фермерские лакомства.
+          Закажите в сообществе — привезём вовремя и в идеальном виде.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://vk.ru/myasko_kstinino" target="_blank" rel="noopener">
+            Заказать в ВКонтакте
+          </a>
+          <a class="btn btn-ghost" href="#catalog">Смотреть продукты</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>100%</strong><span>свежесть без заморозки</span></div>
+          <div class="stat"><strong>Ручная</strong><span>лепка полуфабрикатов</span></div>
+          <div class="stat"><strong>Бесплатно*</strong><span>доставка по району</span></div>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <h3>Почему у нас вкусно</h3>
+        <ul class="hero-list">
+          <li>Мясо без лишней воды и неприятного запаха</li>
+          <li>Пельмени и манты ручной лепки — нравятся детям</li>
+       
+          <li>Домашние колбасы и деликатесы</li>
+          <li>Подарки и бонусы постоянным покупателям*</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= О НАС ================= -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <h2>О «Домашних вкусняшках»</h2>
+        <p>
+          Мы специализируемся на фермерской продукции: свежем мясе, птице,
+          полуфабрикатах. Работаем с проверенными поставщиками
+          и делаем ставку на охлаждённое мясо, а не заморозку — свежесть чувствуется в каждом куске.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       КАТАЛОГ — 9 КАРТОЧЕК ТОВАРОВ
+       Всё для замены собрано в одном месте:
+       • img src  — ссылка на фото
+       • h3       — название товара
+       • p        — описание
+       • .product-price — цена (можно убрать, если не нужна)
+       • ссылка «Заказать» ведёт на сообщество
+       ============================================================ -->
+  <section id="catalog">
+    <div class="container">
+      <div class="section-head">
+        <h2>Наши продукты</h2>
+        <p>Хиты ассортимента. Полный список и прозрачные цены.</p>
+      </div>
+
+      <div class="products">
+
+        <!-- ТОВАР 1 -->
+        <article class="product">
+          <div class="product-img">
+            <!-- ЗАМЕНИТЕ ССЫЛКУ НА ФОТО -->
+            <img src="https://sun9-4.userapi.com/s/v1/ig2/S_l_5UqiE4c586P-luDCdtkdd83bc4J-xQbkC71JWa0MfW-QMuluPmskE1RxYw_hvixSRTMypqYei1qfrT6NnHmu.jpg?quality=95&as=32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x360,540x405,640x480,720x540,1080x810,1280x960,1440x1080,2560x1920&from=bu&u=QmXtZ3zBxo1r5BNb6gwsAUev5z5Z0HP3EHP92ml0Rhg&cs=1080x0" alt="Пельмени">
+          </div>
+          <div class="product-body">
+            <h3>Пельмени</h3>
+            <p>Тонкое тесто и сочная начинка - залог вкусных пельменей. Начинка на ваш выбор: свинина, курица, свинина-курица, индейка. Работаем с давальческим сырьем.</p>
+            <div class="product-price">от 620 ₽
+ / кг</div>
+            <a class="product-link" href="https://vk.ru/market/product/pelmeni-234634688-15148686" target="_blank" rel="noopener">Заказать →</a>
+          </div>
+        </article>
+
+        <!-- ТОВАР 2 -->
+        <article class="product">
+          <div class="product-img">
+            <!-- ЗАМЕНИТЕ ССЫЛКУ НА ФОТО -->
+            <img src="https://sun9-81.userapi.com/s/v1/ig2/fwC-Bypo5ozcHGKNU8_IoErEHd6xlAUH2l1AYcArn5UWz-6kkxH44wBJ2rv_9BxZveNhclxElOAhyYfyM1XEPQZE.jpg?quality=95&as=32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x360,540x405,640x480,720x540,1080x810,1280x960,1440x1080,2560x1920&from=bu&u=SoWCuKUIuVk4Kt63X7n4VDB742g_T5_CBVQ0ITVGq54&cs=1080x0" alt="Грудинка варёно-копчёная">
+          </div>
+          <div class="product-body">
+            <h3>Грудинка варёно-копчёная</h3>
+            <p>Изготовим на заказ грудинку свиную варёно-копчёную. Состав: грудинка свиная, потолочная смесь. Цена указана за 100 гр.
+</p>
+            <div class="product-price">90 ₽ / 100 г</div>
+            <a class="product-link" href="https://vk.ru/market/product/grudinka-varyono-kopchyonaya-234634688-14849329" target="_blank" rel="noopener">Заказать →</a>
+          </div>
+        </article>
+
+        <!-- ТОВАР 3 -->
+        <article class="product">
+          <div class="product-img">
+            <!-- ЗАМЕНИТЕ ССЫЛКУ НА ФОТО -->
+            <img src="https://sun9-50.userapi.com/s/v1/ig2/NedWeBkfG0MOyVShM-OJwVlQZcNgVZ0kewF3gtUapEervZkWbIc1BOFSV_W8wosRDkta5qB9qPyP4FztNirOpGuD.jpg?quality=95&as=32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x360,540x405,640x480,720x540,1080x810,1280x960,1440x1080,2560x1920&from=bu&u=R99OCrLwKI6DXU6DSKoUIuYmwssPCs8gaz0ruiuKcgI&cs=1080x0" alt="Колбаски с сыром">
+          </div>
+          <div class="product-body">
+            <h3>Колбаски варено-копченые с сыром.</h3>
+            <p>Изготовим на заказ колбаски варено-копченые с сыром. Состав: лопатка свиная, соль, специи, сыр. Цена указана за 100 грамм.
+.</p>
+            <div class="product-price">от 140 ₽ / 100 г</div>
+            <a class="product-link" href="https://vk.ru/market/product/kolbaski-s-syrom-234634688-14325954" target="_blank" rel="noopener">Заказать →</a>
+          </div>
+        </article>
+
+        <!-- ТОВАР 4 -->
+        <article class="product">
+          <div class="product-img">
+            <!-- ЗАМЕНИТЕ ССЫЛКУ НА ФОТО -->
+            <img src="https://sun9-38.userapi.com/s/v1/ig2/VWiMaAG0U4yIQ2KD9PSuTYakgNwR4AhqdChWgFfJQnihtXTw40JOPkXS37nX-PXnxvqTZWEBTvKDx-2Sgg8gLK0a.jpg?quality=95&as=32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x360,540x405,640x480,720x540,1080x810,1280x960,1440x1080,2560x1920&from=bu&u=XA7covvfCgDQUxY2bVB6_A_b8gbzvBLocANuZ3fBHGM&cs=1080x0" alt="Филе грудки куриное">
+          </div>
+          <div class="product-body">
+            <h3>Филе грудки куриное с/к</h3>
+            <p>Изготовим на заказ карпаччо из филе курицы. Состав: филе куриное, посолочная смесь, специи (острые, неострые). Цена указана за 100 грамм.</p>
+            <div class="product-price">от 170 ₽ / 100 г</div>
+            <a class="product-link" href="https://vk.ru/market/product/file-grudki-kurinoe-sk-234634688-14244564" target="_blank" rel="noopener">Заказать →</a>
+          </div>
+        </article>
+
+        <!-- ТОВАР 5 -->
+        <article class="product">
+          <div class="product-img">
+            <!-- ЗАМЕНИТЕ ССЫЛКУ НА ФОТО -->
+            <img src="https://sun9-64.userapi.com/s/v1/ig2/kTP3zGJf1nA513qSvruLg98HCZfpFo_2aFkstBGPbAL6ei1gM_FixysZbMhTs1CCGQXCOeZfbo1p04-yE4AVasps.jpg?quality=95&as=32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x360,540x405,640x480,720x540,1080x810,1280x960,1440x1080,2560x1920&from=bu&u=yn1jHimkRW01NTxRrK7WAcgzUPdipnkYmp29kIYRBug&cs=1080x0" alt="Манты">
+          </div>
+          <div class="product-body">
+            <h3>Купаты</h3>
+            <p>Изготовим на заказ купаты. Состав: свинина (свинина-курица, курица), лук, соль специи (острые, неострые). Цена указана за килограмм.
+</p>
+            <div class="product-price">от 750 ₽ / кг</div>
+            <a class="product-link" href="https://vk.ru/market/product/kupaty-234634688-14232574" target="_blank" rel="noopener">Заказать →</a>
+          </div>
+        </article>
+
+        <!-- ТОВАР 6 -->
+        <article class="product">
+          <div class="product-img">
+            <!-- ЗАМЕНИТЕ ССЫЛКУ НА ФОТО -->
+            <img src="https://sun9-48.userapi.com/s/v1/ig2/Sp_c2UTV3t-_l8q3dqPyZcDLHRYcmJzbpkTBy-iV1fjs0WCqN0selUm2seZOmCop-4iTuM5yvnZxlJ3l6oAylUUQ.jpg?quality=95&as=32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x360,540x405,640x480,720x540,1080x810,1280x960,1440x1080,2560x1920&from=bu&u=yLTDomebnqODrQ9qQJQBAx3lg4OD1p-IuSD91H1foVc&cs=1080x0" alt="Джерки свинина">
+          </div>
+          <div class="product-body">
+            <h3>Джерки свинина</h3>
+            <p>Изготовим на заказ джерки из свинины. Состав: вырезка свиная, посолочная смесь, специи (острые, неострые). Цена указана за упаковку 100 грамм.</p>
+            <div class="product-price">от 280 ₽ / 100 г </div>
+            <a class="product-link" href="https://vk.ru/market/product/dzherki-svinina-234634688-14232473" target="_blank" rel="noopener">Заказать →</a>
+          </div>
+        </article>
+
+        <!-- ТОВАР 7 -->
+        <article class="product">
+          <div class="product-img">
+            <!-- ЗАМЕНИТЕ ССЫЛКУ НА ФОТО -->
+            <img src="https://sun9-87.userapi.com/s/v1/ig2/bCYnOS43rQr2x60y0q5mu9P8reid3AgPU4wujTMXPrOkAIJ3b-7A_y2wF8wETANlbvA_MxK6H0u9X8yfKfHYO6i0.jpg?quality=95&as=32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x360,540x405,640x480,720x540,1080x810,1280x960,1440x1080,2560x1920&from=bu&u=p3VXJuu49DnWqZvEvftFEX6Htmp3y-LauNeSEwAPv0U&cs=1080x0" alt="Колбаса в/к "Ветчинная">
+          </div>
+          <div class="product-body">
+            <h3>Колбаса в/к "Ветчинная</h3>
+            <p>Изготовим на заказ колбасу варёно-копчёную. Состав: лопатка свиная, специи, соль. Цена указана за 100 грамм..</p>
+            <div class="product-price">от 110 ₽ / 100 г</div>
+            <a class="product-link" href="https://vk.ru/market/product/kolbasa-vk-quotvetchinnayaquot-234634688-14232262" target="_blank" rel="noopener">Заказать →</a>
+          </div>
+        </article>
+
+        <!-- ТОВАР 8 -->
+        <article class="product">
+          <div class="product-img">
+            <!-- ЗАМЕНИТЕ ССЫЛКУ НА ФОТО -->
+            <img src="https://sun9-85.userapi.com/s/v1/ig2/04BTaxaValeyz7dU3qcuS4FMrxbp5jqNHNyWwzEuj42DNplR9uqoqjPil_VoQGnYGmLAP2aqvtCyGCzIpRDGFNuV.jpg?quality=95&as=32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x360,540x405,640x480,720x540,1080x810,1280x960,1440x1080,2560x1920&from=bu&u=cjzrtXZwKGXI3nuIVP2AEgrL59j2iRRf58o5O1gubmM&cs=1080x0" alt="Карбонад варёно-копчёный">
+          </div>
+          <div class="product-body">
+            <h3>Карбонад варёно-копчёный</h3>
+            <p>Изготовим на заказ карбонад варено-копченый. Состав: карбонад свиной, посолочная смесь. Цена указана за 100 грамм.
+</p>
+            <div class="product-price">от 130 ₽ / 100 г</div>
+            <a class="product-link" href="https://vk.ru/market/product/karbonad-varyono-kopchyony-234634688-14215635" target="_blank" rel="noopener">Заказать →</a>
+          </div>
+        </article>
+
+        <!-- ТОВАР 9 -->
+        <article class="product">
+          <div class="product-img">
+            <!-- ЗАМЕНИТЕ ССЫЛКУ НА ФОТО -->
+            <img src="https://sun9-68.userapi.com/s/v1/ig2/AvtHQKQFeeex2Dh5HMGKn7LopFagSA3q8eZisH4XattZ13aH_CA7asBNgkwESWBFJTmvrX9SxYvmJ6TTOwDO3pe9.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1920x2560&from=bu&u=dJEqOuzf1MUetZc1eCA48OXZ1zz3HJPpXQtRtvsMoQ8&cs=540x0" alt="Изготовление на заказ полуфабрикатов">
+          </div>
+          <div class="product-body">
+            <h3>Изготовление на заказ полуфабрикатов</h3>
+            <p>Изготовим пельмени, чебуреки и пр. из мяса и птицы, а так же из вашего сырья (лось, кабан, олень и т.д.)</p>
+            <div class="product-price">от 350 ₽ / кг.</div>
+            <a class="product-link" href="https://vk.ru/market/product/izgotovlenie-na-zakaz-polufabrikatov-234634688-14215525" target="_blank" rel="noopener">Заказать →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ПРЕИМУЩЕСТВА ================= -->
+  <section id="why" class="features">
+    <div class="container">
+      <div class="section-head">
+        <h2>Почему нас выбирают</h2>
+        <p>Коротко о том, что отмечают наши клиенты.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="feature">
+          <span class="feature-num">01</span>
+          <div>
+            <h3>Свежесть без компромиссов</h3>
+            <p>Мясо приходит свежее, без воды и неприятного запаха.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <span class="feature-num">02</span>
+          <div>
+            <h3>Доставка вовремя</h3>
+            <p>Ценим ваше время и привозим заказы точно к сроку*.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <span class="feature-num">03</span>
+          <div>
+            <h3>Ручная лепка</h3>
+            <p>Пельмени и манты, которые нравятся даже детям.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+
+  <!-- ================= КАК ЗАКАЗАТЬ ================= -->
+  <section id="order">
+    <div class="container">
+      <div class="section-head">
+        <h2>Как заказать</h2>
+        <p>Три простых шага — и свежие продукты у вас дома.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <h3>Напишите в ВКонтакте</h3>
+          <p>Перейдите в сообщество и напишите нам — ответим и подскажем, что свежее сегодня.</p>
+        </div>
+        <div class="step">
+          <h3>Выберите продукты</h3>
+          <p>Соберите заказ из ассортимента или спросите совет — поможем определиться.</p>
+        </div>
+        <div class="step">
+          <h3>Согласуйте доставку</h3>
+          <p>Договоримся об удобном времени — привезём заказ точно к сроку.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section>
+    <div class="container">
+      <div class="cta">
+        <h2>Домашние вкусняшки — уже сегодня</h2>
+        <p>Напишите нам в сообществе, чтобы оформить заказ или задать вопрос. Мы на связи.</p>
+        <!-- ЗАМЕНИТЕ href на актуальную ссылку сообщества -->
+        <a class="btn" href="https://vk.ru/myasko_kstinino" target="_blank" rel="noopener">
+          Перейти в сообщество
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ФУТЕР ================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom:12px;">
+            <span class="logo-mark" style="animation-duration:12s;">
+              <img src="https://sun9-77.vkuserphoto.ru/s/v1/ig2/RSCBsgx3_13r404AY7MmOLJ-j1ijzcdv6_-8Z5-GLAvmVVatimvMwAkTpEY-Lgqjv5coUtGYyeu41nCLVOeKjM_8j-99yQ.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x241,360x361,480x481,540x541,640x642,720x722,1080x1083,1280x1284,1440x1444&from=bu&cs=1440x0" alt="Логотип Домашние вкусняшки">
+            </span>
+            <span>Домашние вкусняшки <small>Кстинино</small></span>
+          </div>
+          <p style="color:var(--muted); font-size:0.9rem;">
+            Фермерские продукты, свежее мясо и домашние полуфабрикаты с доставкой.
+          </p>
+        </div>
+        <div>
+          <h4>Разделы</h4>
+          <ul>
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#catalog">Продукты</a></li>
+            <li><a href="#why">Почему мы</a></li>
+           
+          </ul>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <ul>
+            <!-- ЗАМЕНИТЕ на актуальные данные из сообщества -->
+            <li><a href="https://vk.ru/myasko_kstinino" target="_blank" rel="noopener">Сообщество ВКонтакте</a></li>
+            <li>Телефон: +7-991-451-84-84 </li>
+            <li>Доставка: Киров и окрестности</li>
+            <li>Режим работы: уточните в сообществе</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        © <span id="year"></span> Кирпиков П. П. Все права защищены.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Автоматический год в футере
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
